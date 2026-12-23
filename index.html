@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="am" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ረውደቱል ጀናህ | የፈተና ገጽ</title>
+<meta name="claude:search" content="የረውደቱል ጀናህ የሴቶች ኦንላይን መድረሳ የአማርኛ የፈተና ገጽ። ተማሪዋ ትምህርት መርጣ ጥያቄዎችን ትመልሳለች፣ ውጤቷንም ታያለች። An Amharic online quiz for a women’s madrasa.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f6f3;--card:#fff;--ink:#14332a;--top:#043d30;--gold:#d6ad55;--line:#c9d8d0;--pick:#e3f0e8;--ok:#17663f;--no:#a12f2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1d17;--card:#122a22;--ink:#e8f1ec;--line:#2d4a3f;--pick:#1d4033;--ok:#7fd3a5;--no:#ff9d9d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1d17;--card:#122a22;--ink:#e8f1ec;--line:#2d4a3f;--pick:#1d4033;--ok:#7fd3a5;--no:#ff9d9d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Ethiopic",sans-serif}
+header{background:var(--top);color:#ffe2a0;text-align:center;padding:28px 16px;border-bottom:4px solid var(--gold)}
+header .ar{font:1.7rem Amiri,serif}h1{font-size:1.5rem;margin:4px 0}
+main{max-width:640px;margin:auto;padding:20px 16px}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 16px;padding:14px}
+legend{float:left;width:100%;font-weight:700;padding:0 0 8px}legend+*{clear:both}
+label.opt{display:flex;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}label.opt:has(:checked){background:var(--pick)}
+input[type=text],select,textarea{width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+button{width:100%;padding:12px;font:700 1rem "Noto Sans Ethiopic",sans-serif;background:var(--gold);color:#14332a;border:0;border-radius:8px;cursor:pointer;margin-bottom:10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ok{color:var(--ok)}.no{color:var(--no)}#msg{color:var(--no)}#score{font-size:1.6rem;text-align:center}[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div class="ar" lang="ar" dir="rtl">رَوْضَةُ الْجَنَّة</div><h1>ረውደቱል ጀናህ</h1><div>የሴቶች ኦንላይን መድረሳ የፈተና ገጽ</div></header>
+<main>
+<div id="start">
+<label for="name">ሙሉ ስም</label><input id="name" type="text" autocomplete="name">
+<label for="sub">ትምህርት</label><select id="sub"></select>
+<p id="msg" role="alert"></p>
+<button id="go">ፈተናውን ጀምሪ</button>
+</div>
+<form id="exam" hidden></form>
+<div id="res" hidden>
+<p id="score"></p><div id="review"></div>
+<label for="out">ውጤትሽን ገልብጠሽ ለኡስታዛሽ ላኪ</label><textarea id="out" rows="4" readonly></textarea>
+<button id="copy">ውጤቱን ገልብጪ</button><button id="back">ወደ መጀመሪያ ተመለሺ</button>
+</div>
+</main>
+<script>
+// እያንዳንዱ ጥያቄ፦ [ጥያቄ, [ምርጫዎች], የትክክለኛው ቁጥር (ከ0 ጀምሮ)]
+const Q={
+"ቁርአን":[["በቁርአን ውስጥ ስንት ሱራዎች አሉ?",["104","114","124"],1],["የቁርአን የመጀመሪያው ሱራ የትኛው ነው?",["አል-ፋቲሃ","አል-በቀራ","አን-ናስ"],0],["ሱረቱል ኢኽላስ በዋናነት ስለ ምን ይናገራል?",["ስለ ጾም","ስለ ሐጅ","ስለ ተውሂድ"],2],["ተጅዊድ ምንድን ነው?",["ቁርአንን በትክክለኛ ደንብ ማንበብ","ቁርአንን መተርጎም","ቁርአንን በእጅ መጻፍ"],0],["ትንሹ ሱራ የትኛው ነው?",["አል-ፈለቅ","አል-ከውሰር","አል-አስር"],1]],
+"ሐዲስ":[["ሐዲስ ምንድን ነው?",["የነቢዩ ﷺ ንግግር፣ ተግባርና ማጽደቅ","የቁርአን ትርጉም","የዓረብኛ ሰዋሰው"],0],["ሥራዎች ሁሉ የሚመዘኑት በምንድን ነው?",["በብዛታቸው","በኒያ","በጊዜያቸው"],1],["«ንጽህና የ… ግማሽ ነው»",["ሶላት","ጾም","ኢማን"],2]],
+"ፊቅህና አቂዳ":[["የእስልምና መሠረቶች (አርካኑል ኢስላም) ስንት ናቸው?",["3","5","6"],1],["የኢማን መሠረቶች ስንት ናቸው?",["6","5","7"],0],["በቀን ስንት ግዴታ ሶላቶች አሉ?",["3","4","5"],2],["ከሶላት በፊት ምን ያስፈልጋል?",["ውዱእ","ዘካ","ሐጅ"],0]],
+"አኽላቅ":[["ምግብ ከመብላታችን በፊት ምን እንላለን?",["አልሐምዱሊላህ","ቢስሚላህ","ሱብሓነላህ"],1],["የሙስሊሞች ሰላምታ የትኛው ነው?",["አስሰላሙ ዐለይኩም","ጀዛኩሙላሁ ኸይራ","ማሻአላህ"],0],["ወላጆቻችንን እንዴት ልንይዛቸው ይገባል?",["በቸልታ","በቁጣ","በመልካምነትና በአክብሮት"],2],["ሐሜት በእስልምና እንዴት ይታያል?",["የተፈቀደ","የተከለከለ","ግዴታ"],1]]};
+const $=id=>document.getElementById(id);
+for(const k in Q)$("sub").add(new Option(k));
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function show(id){for(const s of ["start","exam","res"])$(s).hidden=s!==id;scrollTo(0,0)}
+$("go").onclick=()=>{
+ if(!$("name").value.trim()){$("msg").textContent="ለመጀመር ሙሉ ስምሽን ጻፊ።";return}
+ $("msg").textContent="";const f=$("exam");f.textContent="";
+ Q[$("sub").value].forEach(([q,opts],i)=>{const s=el("fieldset","",f);el("legend",(i+1)+". "+q,s);
+  opts.forEach((o,j)=>{const l=el("label","",s);l.className="opt";const r=el("input","",l);r.type="radio";r.name="q"+i;r.value=j;r.required=true;el("span",o,l)})});
+ el("button","ፈተናውን አስረክቢ",f);show("exam")};
+$("exam").onsubmit=e=>{e.preventDefault();const sub=$("sub").value,d=new FormData(e.target);let n=0;$("review").textContent="";
+ Q[sub].forEach(([q,o,a],i)=>{const ok=+d.get("q"+i)===a;n+=ok;const p=el("p",(ok?"✓ ":"✗ ")+q+(ok?"":" — ትክክለኛው መልስ፦ "+o[a]),$("review"));p.className=ok?"ok":"no"});
+ const t=Q[sub].length;$("score").textContent="ውጤት፦ "+n+" / "+t;
+ $("out").value="ስም፦ "+$("name").value.trim()+"\nትምህርት፦ "+sub+"\nውጤት፦ "+n+" / "+t+"\nቀን፦ "+new Date().toLocaleDateString("en-GB");
+ $("copy").textContent="ውጤቱን ገልብጪ";show("res")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value);$("copy").textContent="ተገልብጧል"}catch(e){$("out").select();$("copy").textContent="ጽሑፉ ተመርጧል፤ ራስሽ ገልብጪ"}};
+$("back").onclick=()=>show("start");
+</script>
+</body>
+</html>
